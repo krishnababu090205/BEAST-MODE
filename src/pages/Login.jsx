@@ -28,7 +28,7 @@ export function Login({ players, onLogin, onRemovePlayer, onResetLogins, onGoSig
   };
 
   return (
-    <div className="min-h-screen bg-[#090D0B] px-4 py-8 text-[#ECF7F0] sm:px-6 lg:py-14">
+    <div className="min-h-dvh bg-[#090D0B] px-4 py-8 text-[#ECF7F0] sm:px-6 lg:py-14">
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-12">
         {/* Welcome Panel */}
         <motion.section
@@ -185,7 +185,7 @@ export function Login({ players, onLogin, onRemovePlayer, onResetLogins, onGoSig
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g. StrikerAlex or RLF-4K9P2Q"
-                className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-2.5 text-sm text-[#ECF7F0] outline-none transition focus:border-[#A5FF75]"
+                className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-3 text-base text-[#ECF7F0] outline-none transition focus:border-[#A5FF75] sm:py-2.5 sm:text-sm"
                 required
               />
             </div>
@@ -203,7 +203,7 @@ export function Login({ players, onLogin, onRemovePlayer, onResetLogins, onGoSig
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter profile password"
-                className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-2.5 text-sm text-[#ECF7F0] outline-none transition focus:border-[#A5FF75]"
+                className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-3 text-base text-[#ECF7F0] outline-none transition focus:border-[#A5FF75] sm:py-2.5 sm:text-sm"
                 required
               />
             </div>

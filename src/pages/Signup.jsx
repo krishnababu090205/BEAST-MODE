@@ -17,7 +17,7 @@ export function Signup({ onSignup, onGoLogin }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#090D0B] px-4 py-8 text-[#ECF7F0]">
+    <div className="flex min-h-dvh items-center justify-center bg-[#090D0B] px-4 py-8 text-[#ECF7F0]">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -40,7 +40,7 @@ export function Signup({ onSignup, onGoLogin }) {
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
             <p className="mb-2 text-xs font-medium text-[#88A192]">Select Player Avatar</p>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {PRESET_AVATARS.map((av) => {
                 const selected = avatarId === av.id;
                 return (
@@ -78,7 +78,7 @@ export function Signup({ onSignup, onGoLogin }) {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Choose a player name"
               minLength={3}
-              className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-2.5 text-sm text-[#ECF7F0] outline-none transition focus:border-[#A5FF75]"
+              className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-3 text-base text-[#ECF7F0] outline-none transition focus:border-[#A5FF75] sm:py-2.5 sm:text-sm"
               required
             />
           </div>
@@ -97,7 +97,7 @@ export function Signup({ onSignup, onGoLogin }) {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 4 characters"
               minLength={4}
-              className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-2.5 text-sm text-[#ECF7F0] outline-none transition focus:border-[#A5FF75]"
+              className="w-full rounded-xl border border-[#A5FF75]/20 bg-[#090D0B] px-3.5 py-3 text-base text-[#ECF7F0] outline-none transition focus:border-[#A5FF75] sm:py-2.5 sm:text-sm"
               required
             />
           </div>

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BeastHeroScroll } from './components/BeastHeroScroll.jsx';
+import { BeastInfoSection } from './components/BeastInfoSection.jsx';
 import { LevelUpModal } from './components/LevelUpModal.jsx';
 import { Navbar, ToastStack } from './components/Navbar.jsx';
 import { Sidebar } from './components/Sidebar.jsx';
@@ -454,7 +456,7 @@ function AuthenticatedShell({
   };
 
   return (
-    <div className="flex min-h-screen bg-[#090D0B] text-[#ECF7F0]">
+    <div className="flex min-h-dvh bg-[#090D0B] text-[#ECF7F0]">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -700,21 +702,40 @@ export default function App() {
     return { ok: true };
   };
 
+  const scrollToArena = useCallback((view) => {
+    if (view) setAuthView(view);
+    window.requestAnimationFrame(() => {
+      document.getElementById('auth-arena')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }, []);
+
   return (
     <>
       {!currentPlayer ? (
-        authView === 'signup' ? (
-          <Signup onSignup={handleSignup} onGoLogin={() => setAuthView('login')} />
-        ) : (
-        <Login
-          players={players}
-          onLogin={handleLogin}
-          onRemovePlayer={handleRemovePlayer}
-          onResetLogins={handleResetAllLogins}
-          onGoSignup={() => setAuthView('signup')}
-        />
-      )
-    ) : (
+        <div>
+          <BeastHeroScroll
+            onStartLogin={() => scrollToArena('login')}
+            onStartSignup={() => scrollToArena('signup')}
+          />
+          <BeastInfoSection
+            onStartLogin={() => scrollToArena('login')}
+            onStartSignup={() => scrollToArena('signup')}
+          />
+          <div id="auth-arena">
+            {authView === 'signup' ? (
+              <Signup onSignup={handleSignup} onGoLogin={() => setAuthView('login')} />
+            ) : (
+              <Login
+                players={players}
+                onLogin={handleLogin}
+                onRemovePlayer={handleRemovePlayer}
+                onResetLogins={handleResetAllLogins}
+                onGoSignup={() => setAuthView('signup')}
+              />
+            )}
+          </div>
+        </div>
+      ) : (
       <AuthenticatedShell
         key={currentPlayer.playerId}
         currentPlayer={currentPlayer}
